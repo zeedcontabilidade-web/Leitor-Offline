@@ -14,9 +14,10 @@ jobs:
           gradle-version: 8.11.1
       - name: Preparar e compilar
         run: |
-          if [ -f LeitorVoz_projeto.zip ]; then
-            unzip -o -q LeitorVoz_projeto.zip -d projeto
-          fi
+          ZIP=$(ls -t LeitorVoz_projeto*.zip 2>/dev/null | head -n1)
+if [ -n "$ZIP" ]; then
+  unzip -o -q "$ZIP" -d projeto
+fi
           SETTINGS=$(find . -name settings.gradle.kts | sort | head -n1)
           if [ -z "$SETTINGS" ]; then
             echo "Projeto não encontrado. Arquivos no repositório:"
