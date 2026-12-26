@@ -1,0 +1,2 @@
+# Leitor-Offline
+Clonar voz
